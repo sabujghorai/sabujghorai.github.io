@@ -246,7 +246,6 @@
     var shoot=[];
     for(i=0;i<3;i++){var sm=new THREE.SpriteMaterial({map:dot,color:0xdff4ff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0,fog:false,rotation:-.22});
       var ss2=new THREE.Sprite(sm);ss2.scale.set(26,.9,1);scene.add(ss2);shoot.push({s:ss2,life:0,wait:60+Math.random()*300,x:0,y:0,z:0})}
-
     /* snow */
     var FN=innerWidth<700?2200:4000,fp=new Float32Array(FN*3),fs=new Float32Array(FN);
     for(i=0;i<FN;i++){fp[i*3]=(Math.random()-.5)*90;fp[i*3+1]=Math.random()*35;fp[i*3+2]=50-Math.random()*370;fs[i]=.04+Math.random()*.08}
