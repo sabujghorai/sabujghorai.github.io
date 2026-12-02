@@ -158,7 +158,6 @@
     var scene=new THREE.Scene(),cA=new THREE.Color(0x14407a),cB=new THREE.Color(0x02060f),cc=new THREE.Color();
     scene.background=new THREE.Color(0x14407a);scene.fog=new THREE.FogExp2(0x14407a,.014);
     var cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,800);scene.add(cam);
-
     /* soft round sprite texture (used for snow + glows) */
     var tc=document.createElement("canvas");tc.width=tc.height=64;
     var tg=tc.getContext("2d"),gr=tg.createRadialGradient(32,32,0,32,32,32);
