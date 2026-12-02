@@ -235,7 +235,6 @@
       fragmentShader:"varying vec2 v;uniform float t,a;void main(){float w=sin(v.x*9.+t*.35+sin(v.x*4.+t*.2)*2.)*.5+.5;float w2=sin(v.x*17.-t*.25+sin(v.x*7.+t*.3)*1.5)*.5+.5;float band=smoothstep(.0,.5,v.y)*(1.-smoothstep(.5,1.,v.y));float e=smoothstep(0.,.18,v.x)*(1.-smoothstep(.82,1.,v.x));float i=band*e*(.35+.65*w)*(.5+.5*w2);vec3 c=mix(vec3(.2,1.,.7),vec3(.35,.5,1.),v.y+w*.3);gl_FragColor=vec4(c,i*a);}"
     }));
     scene.add(au);
-
     /* stars (follow camera position, not rotation) */
     var SN=900,sp=new Float32Array(SN*3);
     for(i=0;i<SN;i++){var th=Math.random()*6.283,ph=Math.acos(Math.random()),rad=420;
