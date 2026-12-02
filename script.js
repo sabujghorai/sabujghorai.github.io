@@ -10,7 +10,6 @@
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,
       touch=matchMedia("(hover: none)").matches;
   var tasks=[],lenis=null,vw=innerWidth,vh=innerHeight;
-
   /* ================= SMOOTH SCROLL (Lenis) ================= */
   /* lerp: lower = silkier / floatier (.06 – .11) */
   if(window.Lenis&&!reduce){
