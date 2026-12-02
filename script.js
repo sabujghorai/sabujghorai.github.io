@@ -42,7 +42,6 @@
       $$("#home [data-r]").forEach(function(e,i){setTimeout(function(){e.classList.add("in")},500+i*140)});
     },250);
   })();
-
   $$('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){
     var id=a.getAttribute("href");if(id.length<2)return;
     var t=$(id);if(!t)return;e.preventDefault();
