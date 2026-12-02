@@ -197,7 +197,6 @@
       o.position.set(ms*(95+Math.random()*80),mh/2-2,mz);o.rotation.set(0,Math.random()*6,0);o.scale.set(mw,mh,mw);o.updateMatrix();mi.setMatrixAt(i,o.matrix);
     }
     scene.add(mi);
-
     /* igloo: real ice-block texture, arched entrance, snow drifts, warm door glow */
     function brickTex(){
       var c=document.createElement("canvas");c.width=1024;c.height=512;var x=c.getContext("2d"),rows=8,cols=16,rh=512/rows,cw=1024/cols,r,k,bx,l;
