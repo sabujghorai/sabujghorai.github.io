@@ -163,7 +163,6 @@
     var tg=tc.getContext("2d"),gr=tg.createRadialGradient(32,32,0,32,32,32);
     gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.4,"rgba(255,255,255,.55)");gr.addColorStop(1,"rgba(255,255,255,0)");
     tg.fillStyle=gr;tg.fillRect(0,0,64,64);var dot=new THREE.CanvasTexture(tc);
-
     /* lights */
     scene.add(new THREE.AmbientLight(0x5f8cc8,.95));
     var sun=new THREE.DirectionalLight(0xd8f1ff,1.05),sunOff=new THREE.Vector3(-46,52,28);
