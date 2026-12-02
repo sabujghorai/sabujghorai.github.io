@@ -177,7 +177,6 @@
     /* ground */
     var ground=new THREE.Mesh(new THREE.PlaneGeometry(700,900),new THREE.MeshStandardMaterial({color:0x0b2142,roughness:.28,metalness:.55}));
     ground.rotation.x=-Math.PI/2;ground.position.set(0,0,-130);ground.receiveShadow=true;scene.add(ground);
-
     /* ice crystals (instanced, static) */
     var N=280,cg=new THREE.ConeGeometry(1,4,6),
         cm=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x1a5fa0,emissiveIntensity:.45,metalness:.3,roughness:.15,flatShading:true,transparent:true,opacity:.88}),
