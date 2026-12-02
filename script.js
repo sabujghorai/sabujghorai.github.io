@@ -127,7 +127,6 @@
   }
   if(lenis)lenis.on("scroll",function(l){update(l.scroll)});
   else{var tk=false;addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;update(window.scrollY)})}},{passive:true})}
-
   var rz=0;
   function queueMeasure(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){measure();if(gl)gl.resize()})}
   addEventListener("resize",queueMeasure);
