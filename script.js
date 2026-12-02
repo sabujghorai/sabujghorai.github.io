@@ -174,7 +174,6 @@
     var V=function(x,y,z){return new THREE.Vector3(x,y,z)};
     var curve=new THREE.CatmullRomCurve3([V(0,3.2,40),V(2,3.6,5),V(7,4.4,-35),V(-7,5.2,-80),V(7,3.9,-125),V(-6,5.6,-170),V(6,4.2,-215),V(1,3.4,-250),V(0,3.2,-268)],false,"catmullrom",.5);
     var IG=V(0,0,-292),igLook=V(0,4.5,-292);
-
     /* ground */
     var ground=new THREE.Mesh(new THREE.PlaneGeometry(700,900),new THREE.MeshStandardMaterial({color:0x0b2142,roughness:.28,metalness:.55}));
     ground.rotation.x=-Math.PI/2;ground.position.set(0,0,-130);ground.receiveShadow=true;scene.add(ground);
