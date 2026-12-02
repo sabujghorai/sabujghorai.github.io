@@ -98,7 +98,6 @@
       navMap=$$(".top nav a").map(function(a){return{a:a,s:$(a.getAttribute("href")),top:0,name:a.textContent}}),
       M={max:1,stTop:0,stH:1,stepC:[]},P=0,lastLim=0,lastNav=-2,lastStep=-2,lastDepth="";
   navMap.unshift({a:{classList:{toggle:function(){}}},s:$("#home"),top:0,name:"Home"});
-
   function absTop(el){return el.getBoundingClientRect().top+(window.scrollY||0)}
   function measure(){
     vw=innerWidth;vh=innerHeight;
