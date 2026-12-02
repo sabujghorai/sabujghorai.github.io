@@ -74,7 +74,6 @@
       if(i<words.length-1)st.appendChild(document.createTextNode(" "));sw.push(s);
     });
   }
-
   /* ================= REVEALS / COUNTERS / HEATMAP ================= */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){var el=e.target;el.classList.add("in");io.unobserve(el);setTimeout(function(){el.style.transitionDelay="0ms"},1500)}
