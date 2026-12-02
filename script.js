@@ -227,7 +227,6 @@
     var spill=new THREE.Mesh(new THREE.PlaneGeometry(26,40),new THREE.MeshBasicMaterial({map:dot,color:0xffa24a,blending:THREE.AdditiveBlending,transparent:true,opacity:.75,depthWrite:false}));
     spill.rotation.x=-Math.PI/2;spill.position.set(0,.06,26);ig.add(spill);
     ig.position.copy(IG);scene.add(ig);
-
     /* aurora */
     var au=new THREE.Mesh(new THREE.PlaneGeometry(560,160),new THREE.ShaderMaterial({
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,
