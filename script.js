@@ -190,7 +190,6 @@
       col.setHSL(.54+Math.random()*.06,.75,.5+Math.random()*.28);ci.setColorAt(i,col);
     }
     ci.castShadow=true;ci.receiveShadow=true;scene.add(ci);
-
     /* distant mountains */
     var MN=36,mi=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,5),new THREE.MeshStandardMaterial({color:0x0e2c58,flatShading:true,roughness:.9}),MN);
     for(i=0;i<MN;i++){
