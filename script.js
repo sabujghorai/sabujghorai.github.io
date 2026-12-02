@@ -24,7 +24,6 @@
     requestAnimationFrame(raf);
   })(0);
   var curY=function(){return lenis?lenis.scroll:window.scrollY};
-
   /* ================= LOADER ================= */
   var ldn=$("#ldn"),ldb=$("#ldb"),loader=$("#loader"),lp=0,loaded=document.readyState==="complete";
   document.body.classList.add("lock");
