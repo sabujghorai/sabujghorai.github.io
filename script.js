@@ -251,7 +251,6 @@
     for(i=0;i<FN;i++){fp[i*3]=(Math.random()-.5)*90;fp[i*3+1]=Math.random()*35;fp[i*3+2]=50-Math.random()*370;fs[i]=.04+Math.random()*.08}
     var fg=new THREE.BufferGeometry();fg.setAttribute("position",new THREE.BufferAttribute(fp,3));
     scene.add(new THREE.Points(fg,new THREE.PointsMaterial({map:dot,color:0xdff4ff,size:.55,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending})));
-
     /* per-frame */
     var Ps=0,sv=0,prevY=0,mxs=0,mys=0,look=new THREE.Vector3(),fov=60;
     tasks.push(function(t,dt){
