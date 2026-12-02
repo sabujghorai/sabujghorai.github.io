@@ -66,7 +66,6 @@
     })(el);
     $$(".w>span",el).forEach(function(s,i){s.style.transitionDelay=(i*70)+"ms"});
   });
-
   var st=$("#statement"),sw=[];
   if(st){
     var words=st.textContent.trim().split(/\s+/);st.textContent="";
