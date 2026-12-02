@@ -242,7 +242,6 @@
     var sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(sp,3));
     var starMat=new THREE.PointsMaterial({color:0xcfeeff,size:1.6,sizeAttenuation:false,transparent:true,opacity:.2,fog:false,depthWrite:false});
     var stars=new THREE.Points(sg,starMat);scene.add(stars);
-
     /* shooting stars */
     var shoot=[];
     for(i=0;i<3;i++){var sm=new THREE.SpriteMaterial({map:dot,color:0xdff4ff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0,fog:false,rotation:-.22});
