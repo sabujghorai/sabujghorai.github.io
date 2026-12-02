@@ -93,7 +93,6 @@
   var heat=$("#heat"),lv=["rgba(168,230,255,.07)","rgba(90,192,255,.3)","rgba(90,192,255,.55)","rgba(168,230,255,.8)","#fff"];
   for(var h=0;h<26*7;h++){var c=document.createElement("i"),r=Math.random();
     c.style.background=lv[r<.3?0:r<.55?1:r<.8?2:r<.93?3:4];c.style.transitionDelay=(h*6)+"ms";heat.appendChild(c)}
-
   /* ================= SCROLL ENGINE (cached metrics) ================= */
   var bar=$("#progress"),steps=$$("#steps li"),depthEl=$("#depth"),secEl=$("#secname"),
       navMap=$$(".top nav a").map(function(a){return{a:a,s:$(a.getAttribute("href")),top:0,name:a.textContent}}),
