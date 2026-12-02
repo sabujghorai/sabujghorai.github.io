@@ -170,7 +170,6 @@
     var sc=sun.shadow.camera;sc.left=-70;sc.right=70;sc.top=70;sc.bottom=-70;sc.near=1;sc.far=220;
     sun.shadow.bias=-.0004;sun.shadow.normalBias=.4;scene.add(sun);scene.add(sun.target);
     var camLight=new THREE.PointLight(0x7fd0ff,1.3,45);cam.add(camLight);
-
     /* flight path (camera moves along this curve as you scroll) */
     var V=function(x,y,z){return new THREE.Vector3(x,y,z)};
     var curve=new THREE.CatmullRomCurve3([V(0,3.2,40),V(2,3.6,5),V(7,4.4,-35),V(-7,5.2,-80),V(7,3.9,-125),V(-6,5.6,-170),V(6,4.2,-215),V(1,3.4,-250),V(0,3.2,-268)],false,"catmullrom",.5);
