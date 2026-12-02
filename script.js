@@ -133,7 +133,6 @@
   addEventListener("load",queueMeasure);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueMeasure);
   if(window.ResizeObserver)new ResizeObserver(function(){if(document.documentElement.scrollHeight-vh!==M.max)queueMeasure()}).observe(document.body);
-
   /* ================= CURSOR + MAGNETIC ================= */
   var tmx=0,tmy=0;
   addEventListener("pointermove",function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
