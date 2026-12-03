@@ -48,7 +48,6 @@
     if(lenis)lenis.scrollTo(t,{offset:0,duration:3,easing:inOutQuart});
     else t.scrollIntoView({behavior:"smooth"});
   })});
-
   /* ================= SPLIT TEXT ================= */
   $$("[data-split]").forEach(function(el){
     (function walk(node){
