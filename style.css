@@ -74,7 +74,6 @@ img {
     margin: 0 auto 40px;
     text-align: center
 }
-
 .glass {
     background: var(--glass);
     border: 1px solid var(--line);
