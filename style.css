@@ -96,7 +96,6 @@ img {
     pointer-events: none;
     background: radial-gradient(110% 85% at 50% 45%, transparent 45%, rgba(2, 5, 13, .55) 100%)
 }
-
 .grain {
     position: fixed;
     inset: 0;
