@@ -137,7 +137,6 @@ img {
     mix-blend-mode: difference;
     transition: transform .4s var(--ease)
 }
-
 .cursor.hover i {
     transform: scale(4.2)
 }
