@@ -118,7 +118,6 @@ img {
     box-shadow: 0 0 14px var(--ice2);
     will-change: transform
 }
-
 .cursor {
     position: fixed;
     left: 0;
