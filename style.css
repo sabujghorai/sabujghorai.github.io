@@ -80,7 +80,6 @@ img {
     backdrop-filter: blur(16px) saturate(130%);
     -webkit-backdrop-filter: blur(16px) saturate(130%)
 }
-
 /* fixed layers */
 #gl {
     position: fixed;
