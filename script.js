@@ -287,7 +287,6 @@
       fg.attributes.position.needsUpdate=true;
       R.render(scene,cam);
     });
-
     return{resize:function(){R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}};
   }
   try{
