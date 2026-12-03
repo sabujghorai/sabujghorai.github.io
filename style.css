@@ -48,7 +48,6 @@ img {
     max-width: 100%;
     display: block
 }
-
 ::selection {
     background: var(--ice2);
     color: #001
