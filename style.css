@@ -52,7 +52,6 @@ img {
     background: var(--ice2);
     color: #001
 }
-
 .wrap {
     width: min(1180px, calc(100% - 44px));
     margin: 0 auto
