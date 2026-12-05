@@ -162,7 +162,6 @@ img {
     transform: translateY(-100%);
     opacity: 0
 }
-
 .ld-name {
     font-family: var(--mono);
     letter-spacing: .4em;
