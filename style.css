@@ -213,7 +213,6 @@ img {
     justify-content: space-between;
     padding: 22px clamp(18px, 3vw, 40px)
 }
-
 .brand {
     font-family: var(--display);
     font-weight: 700;
