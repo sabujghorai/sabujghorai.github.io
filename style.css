@@ -201,7 +201,6 @@ img {
     text-transform: uppercase;
     color: var(--muted)
 }
-
 /* header + hud */
 .top {
     position: fixed;
