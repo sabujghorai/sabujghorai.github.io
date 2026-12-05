@@ -140,7 +140,6 @@ img {
 .cursor.hover i {
     transform: scale(4.2)
 }
-
 @media(hover:none) {
     .cursor {
         display: none
