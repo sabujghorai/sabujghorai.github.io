@@ -158,7 +158,6 @@ img {
     gap: 16px;
     transition: transform 1.4s var(--ease), opacity .6s .8s
 }
-
 .loader.done {
     transform: translateY(-100%);
     opacity: 0
