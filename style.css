@@ -271,7 +271,6 @@ img {
     box-shadow: 0 0 10px #5dffb0;
     animation: blink 2s infinite
 }
-
 @keyframes blink {
     50% {
         opacity: .3
