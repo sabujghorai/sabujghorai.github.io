@@ -244,7 +244,6 @@ img {
     color: var(--muted);
     transition: .4s
 }
-
 .top nav a:hover,
 .top nav a.on {
     color: #02101f;
