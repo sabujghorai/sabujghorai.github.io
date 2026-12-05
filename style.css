@@ -194,7 +194,6 @@ img {
     transform: scaleX(0);
     transform-origin: left
 }
-
 .ld-sub {
     font-family: var(--mono);
     font-size: .68rem;
