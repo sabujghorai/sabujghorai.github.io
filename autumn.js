@@ -1,13 +1,3 @@
-/* =========================================================
-   AUTUMN SCENE — load this LAST, with defer:
-   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-   <script src="autumn.js" defer></script>
-
-   Builds by itself (no images needed):
-   sky + clouds, hill, maple tree, falling leaves,
-   text + tree that break into dots on scroll,
-   Lenis smooth scroll, and a generated ambient sound.
-   ========================================================= */
 (() => {
     'use strict';
 
