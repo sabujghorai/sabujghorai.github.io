@@ -99,10 +99,6 @@
         s.style.left = l + '%'; s.style.top = t + '%'; s.style.width = w + 'vw';
         sky.appendChild(s);
     });
-
-    /* =========================================================
-       HILL (static, drawn once per resize)
-       ========================================================= */
     const hill = layer('canvas', 'hill');
     function drawHill() {
         const S = dprOf();
