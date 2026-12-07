@@ -166,7 +166,6 @@
             c.lineWidth = .07; c.strokeStyle = 'rgba(45,4,0,.38)'; c.stroke(MAPLE);
             if (veins) { c.lineWidth = .05; c.strokeStyle = 'rgba(110,15,0,.28)'; c.stroke(VEINS); }
         };
-
         // contact shadow on the hill
         c.fillStyle = 'rgba(40,10,0,.32)';
         c.beginPath(); c.ellipse(baseX, baseY + 2, 170 * ux, 24 * uy, 0, 0, 6.283); c.fill();
