@@ -9,7 +9,6 @@
     const MAX_PARTICLES = 7000;
     const CELL = 6;                   // tree dissolve grid size (px) – bigger = faster
     const TEXT_TARGETS = 'h1, h2, .statement, .sub, .mut, .eyebrow, .tag, .sk h3, .sk > p, .steps li h3, .pj h3, .pj p';
-
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rand = (a, b) => a + Math.random() * (b - a);
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
