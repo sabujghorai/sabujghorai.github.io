@@ -141,10 +141,6 @@
             c.fillStyle = '#efd9b4'; c.beginPath(); c.ellipse(x - rx * .1, y - ry * .25, rx * .8, ry * .6, -.05, 0, 6.28); c.fill();
         });
     }
-
-    /* =========================================================
-       TREE (drawn once, then dissolved cell by cell on scroll)
-       ========================================================= */
     const tc = layer('canvas', 'tree');
     const tctx = tc.getContext('2d');
     let base = null, cells = [], TW = 0, TH = 0, TS = 1, treeShown = -1, treePrev = 0;
