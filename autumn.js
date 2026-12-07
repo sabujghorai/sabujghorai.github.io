@@ -265,7 +265,6 @@
         c.fillStyle = lg; c.fillRect(0, 0, W, H);
         c.globalCompositeOperation = 'source-over';
     }
-
     function buildTree() {
         TS = Math.min(dprOf(), 1.5);
         TH = innerHeight;
