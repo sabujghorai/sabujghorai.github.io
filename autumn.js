@@ -169,7 +169,6 @@
         // contact shadow on the hill
         c.fillStyle = 'rgba(40,10,0,.32)';
         c.beginPath(); c.ellipse(baseX, baseY + 2, 170 * ux, 24 * uy, 0, 0, 6.283); c.fill();
-
         // ----- trunk + limbs: tapered, shaded like a cylinder, lit from the upper left -----
         const bez = (p, t) => {
             const m = 1 - t;
