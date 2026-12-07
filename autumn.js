@@ -224,7 +224,6 @@
             put(x, y, (6 + R() * 6) * ut, R() * 6.283, 2 + Math.floor(R() * 5), false);
         }
         reset();
-
         // ----- canopy: overlapping clusters, dark underlay, lighter leaves painted over it -----
         // cx, cy, rx, ry (reference px), light offset
         const blobs = [
