@@ -116,7 +116,6 @@
         c.beginPath(); c.moveTo(0, h);
         for (let x = 0; x <= w; x += 8) c.lineTo(x, surf(x));
         c.lineTo(w, h); c.closePath(); c.fill();
-
         const grass = ['#f2b862', '#e9a04a', '#d27a2c', '#b85b1f', '#8d3d14', '#ffd58a'];
         c.lineCap = 'round';
         for (let i = 0; i < 4200; i++) {
