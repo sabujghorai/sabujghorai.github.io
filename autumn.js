@@ -218,7 +218,6 @@
         [[940, 940, 925, 990], [970, 938, 985, 985], [905, 945, 890, 975]].forEach(([a, b, d, e]) => {
             c.beginPath(); c.moveTo(X(a), Y(b)); c.lineTo(X(d), Y(e)); c.stroke();
         });
-
         // fallen leaves piled around the roots
         for (let i = 0; i < 150; i++) {
             const x = baseX + (R() - .5) * 330 * ux, y = baseY + (R() - .75) * 70 * uy;
