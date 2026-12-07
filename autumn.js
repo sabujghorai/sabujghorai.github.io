@@ -255,7 +255,6 @@
             }
             reset();
         });
-
         // sunlight from the upper left, shade lower right (only paints where there is already tree)
         c.globalCompositeOperation = 'source-atop';
         let lg = c.createRadialGradient(W * .12, H * .12, 0, W * .12, H * .12, W * .8);
