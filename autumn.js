@@ -44,7 +44,6 @@
         MAPLE.closePath();
         VEINS.moveTo(0, .1); VEINS.lineTo(0, .62);
     })();
-
     function maple(ctx, x, y, r, rot) {
         ctx.save();
         ctx.translate(x, y); ctx.rotate(rot); ctx.scale(r, r);
