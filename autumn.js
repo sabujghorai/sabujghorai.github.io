@@ -144,7 +144,6 @@
     const tc = layer('canvas', 'tree');
     const tctx = tc.getContext('2d');
     let base = null, cells = [], TW = 0, TH = 0, TS = 1, treeShown = -1, treePrev = 0;
-
     function hillSurfY(x) {
         const h = Math.max(300, Math.round(innerHeight * 0.42));
         return innerHeight - h + h * (0.26 + 0.66 * Math.pow(clamp((x + 60) / (innerWidth + 120)), 1.45));
