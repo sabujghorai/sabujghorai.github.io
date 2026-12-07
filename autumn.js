@@ -151,7 +151,6 @@
 
     const LCOL = ['#430a0c', '#6e1013', '#9a1519', '#c52a1c', '#e2461f', '#f2672a', '#f98c33', '#fdb53f', '#ffd75e'];
     const COVER = 2.6;   // leaf density of the canopy (higher = thicker, slower to draw)
-
     /* The tree is laid out in "reference" pixels (a 1562 x 1250 picture) and scaled to the screen. */
     function drawTree(c, W, H) {
         const R = mulberry(11), S = TS;
