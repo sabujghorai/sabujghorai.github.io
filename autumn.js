@@ -110,7 +110,6 @@
         c.setTransform(S, 0, 0, S, 0, 0);
         const R = mulberry(21);
         const surf = x => h * (0.26 + 0.66 * Math.pow(x / w, 1.45));
-
         const g = c.createLinearGradient(0, 0, 0, h);
         g.addColorStop(0, '#d9712a'); g.addColorStop(.45, '#b4491a'); g.addColorStop(1, '#6e2a0e');
         c.fillStyle = g;
