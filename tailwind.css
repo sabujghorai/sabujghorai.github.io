@@ -1,0 +1,17 @@
+/* Hand-written subset of the Tailwind utilities used by react-ui.js (same class names and values).
+   Run the build command in input.css any time to replace this file with the real compiled output. */
+.fixed{position:fixed}.left-0{left:0}.top-0{top:0}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-4{bottom:1rem}.right-4{right:1rem}
+.z-\[85\]{z-index:85}.z-\[90\]{z-index:90}.z-\[95\]{z-index:95}
+.flex{display:flex}.hidden{display:none}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.gap-2{gap:.5rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}
+.h-px{height:1px}.w-full{width:100%}.origin-left{transform-origin:left}.scale-x-0{transform:scaleX(0)}
+.p-2{padding:.5rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}
+.rounded-full{border-radius:9999px}.border{border-width:1px;border-style:solid}.border-acc\/20{border-color:rgb(143 240 220/.2)}
+.bg-acc{background-color:#8ff0dc}.bg-ink\/60{background-color:rgb(4 16 22/.6)}.bg-ink\/70{background-color:rgb(4 16 22/.7)}.bg-ink\/95{background-color:rgb(4 16 22/.95)}
+.font-serif{font-family:"Instrument Serif",Georgia,serif}.italic{font-style:italic}
+.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}
+.text-mist{color:#e8f4f2}.text-mute{color:#8fb0b3}.text-acc{color:#8ff0dc}
+.cursor-pointer{cursor:pointer}.transition-colors{transition:color .15s,background-color .15s,border-color .15s}.hover\:text-mist:hover{color:#e8f4f2}
+.fade-in{animation:fi .4s ease both}@keyframes fi{from{opacity:0}}
+@media (min-width:768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:px-12{padding-left:3rem;padding-right:3rem}}
