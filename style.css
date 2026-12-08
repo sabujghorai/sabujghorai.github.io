@@ -125,3 +125,13 @@ h2 em{font-style:italic;color:var(--acc)}
 footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:.76rem;color:var(--mut);background:rgba(2,8,12,.6)}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.r{opacity:1;translate:none;filter:none}}
+
+/* ===== phone performance: blur/backdrop effects are the #1 cause of scroll lag ===== */
+@media (hover:none),(max-width:860px){
+  .pn,.pr>div,.btn,.socs a,.enter{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .pn{background:rgba(4,20,28,.8)}.pr>div,.btn,.socs a{background:rgba(4,20,28,.7)}
+  main{text-shadow:0 1px 10px rgba(2,10,14,.9)}
+  .r{filter:none!important;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+  .vig{display:none}
+}
+body{overscroll-behavior-y:none}

@@ -16,7 +16,7 @@
 
   /* ============ SOUND (WebAudio, no files) ============ */
   let A = null, mst = null, soundOn = true;
-  const snd = $('#snd');
+  const snd = $('#snd') || document.createElement('button');
   function audio() {
     if (A) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     A = new AC(); mst = A.createGain(); mst.gain.value = soundOn ? .7 : 0; mst.connect(A.destination);
@@ -42,9 +42,12 @@
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .5); g.gain.linearRampToValueAtTime(0, t + 1.6);
     s.connect(f); f.connect(g); g.connect(mst); s.start(t); s.stop(t + 1.7);
   }
-  snd.addEventListener('click', () => {
-    audio(); soundOn = !soundOn; if (mst) mst.gain.setTargetAtTime(soundOn ? .7 : 0, A.currentTime, .3); snd.textContent = soundOn ? '♪ on' : '♪ off';
-  });
+  function toggleSound() {
+    audio(); soundOn = !soundOn; if (mst) mst.gain.setTargetAtTime(soundOn ? .7 : 0, A.currentTime, .3);
+    snd.textContent = soundOn ? '♪ on' : '♪ off'; dispatchEvent(new CustomEvent('sg:sound', { detail: soundOn }));
+  }
+  snd.addEventListener('click', toggleSound);
+  document.addEventListener('visibilitychange', () => { if (A) document.hidden ? A.suspend() : A.resume(); });
   let lastTick = 0;
   document.addEventListener('pointerover', e => {
     const h = e.target.closest && e.target.closest('a,button'); $('#dot').classList.toggle('h', !!h);
@@ -53,13 +56,15 @@
 
   /* ============ POND ============ */
   const cv = $('#pond'), ctx = cv.getContext('2d'), oc = document.createElement('canvas'), octx = oc.getContext('2d');
-  let W, H, S, gw, gh, h0, h1, img, mx0, my0, mr, pads = [];
+  let W, H, S, gw, gh, h0, h1, img, mx0, my0, mr, moon, pads = [];
   function init() {
-    W = innerWidth; H = innerHeight; S = Math.max(4, Math.round(Math.max(W, H) / (touch ? 220 : 300)));
+    W = innerWidth; H = innerHeight; S = Math.max(touch ? 5 : 4, Math.round(Math.max(W, H) / (touch ? 240 : 300)) + QS);
     gw = Math.ceil(W / S); gh = Math.ceil(H / S); h0 = new Float32Array(gw * gh); h1 = new Float32Array(gw * gh);
     oc.width = gw; oc.height = gh; img = octx.createImageData(gw, gh); cv.width = W; cv.height = H;
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = touch ? 'low' : 'high';
     mx0 = gw * .72; my0 = gh * .2; mr = Math.min(gw, gh) * .55;
+    moon = new Float32Array(gw * gh);   // moon glow computed once, not every frame
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const k = Math.hypot((x - mx0) / mr, (y - my0) / (mr * .8)); if (k < 1) moon[y * gw + x] = Math.pow(1 - k, 2) * 70; }
     pads = Array.from({ length: W < 700 ? 4 : 7 }, () => ({ x: rnd(0, W), y: H * rnd(.25, .95), r: rnd(18, 44), a: rnd(0, 6.28), va: rnd(-.0015, .0015), vx: rnd(-.07, .07) }));
     fxc.width = W; fxc.height = H; measure();
   }
@@ -82,7 +87,7 @@
       for (let x = 0; x < gw; x++) {
         const xl = x ? x - 1 : 0, xr = x < gw - 1 ? x + 1 : x, i = y * gw + x;
         const l = (h0[y * gw + xr] - h0[y * gw + xl]) * .9 + (h0[yd * gw + x] - h0[yu * gw + x]) * 1.4;
-        const k = Math.hypot((x - mx0) / mr, (y - my0) / (mr * .8)), g = k < 1 ? Math.pow(1 - k, 2) * 70 * (1 + clamp(l * .05, -.6, .6)) : 0;
+        const mg = moon[i], g = mg ? mg * (1 + clamp(l * .05, -.6, .6)) : 0;
         const v = clamp(l * 1.1, -45, 110), o = i * 4;
         d[o] = br + g * .75 + v * .8; d[o + 1] = bg + g + v; d[o + 2] = bb + g * 1.1 + v * 1.05; d[o + 3] = 255;
       }
@@ -100,12 +105,13 @@
   /* ============ PARTICLES ============ */
   const fxc = $('#fx'), fctx = fxc.getContext('2d'), P = [], COL = ['#8ff0dc', '#ffffff', '#ffd9a0'];
   function burst(x, y, n, c) {
-    for (let i = 0; i < n && P.length < 1100; i++) {
+    for (let i = 0; i < n && P.length < (touch ? 450 : 1100); i++) {
       const a = rnd(0, 6.283), s = rnd(1, 6); P.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, l: 1, d: rnd(.01, .028), r: rnd(1, 2.8), c: c || COL[(Math.random() * 3) | 0] });
     }
   }
   function drawP() {
-    fctx.clearRect(0, 0, W, H);
+    if (!P.length) { if (pdirty) { fctx.clearRect(0, 0, W, H); pdirty = false; } return; }
+    pdirty = true; fctx.clearRect(0, 0, W, H);
     for (let i = P.length - 1; i >= 0; i--) {
       const p = P[i]; p.vx *= .985; p.vy = p.vy * .985 + .05; p.x += p.vx; p.y += p.vy; p.l -= p.d;
       if (p.l <= 0) { P[i] = P[P.length - 1]; P.pop(); continue; }
@@ -148,14 +154,14 @@
       const m = 'radial-gradient(circle at 50% 50%,transparent ' + r + 'px,#000 ' + (r + 4) + 'px)';
       portal.style.webkitMaskImage = m; portal.style.maskImage = m;
       if (k < 1) requestAnimationFrame(open);
-      else { portal.classList.add('gone'); document.body.classList.remove('lock'); if (lenis) lenis.start(); $$('.hero .r').forEach((e, i) => setTimeout(() => e.classList.add('in'), 100 + i * 150)); }
+      else { portal.classList.add('gone'); dispatchEvent(new Event('sg:entered')); document.body.classList.remove('lock'); if (lenis) lenis.start(); $$('.hero .r').forEach((e, i) => setTimeout(() => e.classList.add('in'), 100 + i * 150)); }
     })(t0);
   });
 
   /* ============ HORIZONTAL JOURNEY + EXPLODED VIEW ============ */
   const hs = $('#journey'), track = $('#track'), hbar = $('#hbar'), bps = $('#blueprint'), stack = $('#stack');
   let hsMax = 0, hp = 0, ep = 0;
-  function measure() { hsMax = Math.max(0, track.scrollWidth - innerWidth + innerWidth * .08); hs.style.height = (hsMax + innerHeight) + 'px'; }
+  function measure() { hsMax = Math.max(0, track.scrollWidth - innerWidth); hs.style.height = (hsMax + innerHeight) + 'px'; }
 
   /* ============ FIREFLIES GAME ============ */
   const play = $('#play'), score = $('#score'), FF = []; let caught = 0, playVis = false;
@@ -185,11 +191,19 @@
   }
 
   /* ============ LOOP ============ */
-  let nextRain = 0;
+  let nextRain = 0, lastT = 0, acc = 0, fc = 0, frames = 0, ema = 16, lastHp = '', pdirty = false, QS = 0, lite = false;
   function frame(t) {
     if (lenis) lenis.raf(t);
-    if (!reduce) { step(); if (t > nextRain) { drop(rnd(0, W), rnd(H * .2, H), 70, 4); nextRain = t + rnd(CFG.rain[0], CFG.rain[1]); } }
-    render(); drawP();
+    const dtm = Math.min(64, t - lastT); lastT = t; ema += (dtm - ema) * .05; frames++;
+    if (entered || ++fc % 4 === 0) {                       // portal still closed: pond runs at quarter rate
+      acc += dtm; let n = 0;
+      while (acc >= 16.67 && n < 3) { if (!reduce) step(); acc -= 16.67; n++; }
+      if (n === 3) acc = 0;
+      if (!reduce && t > nextRain) { drop(rnd(0, W), rnd(H * .2, H), 70, 4); nextRain = t + rnd(CFG.rain[0], CFG.rain[1]); }
+      render();
+    }
+    drawP();
+    if (frames % 90 === 0 && ema > 26 && QS < 8 && !lite) { QS++; init(); ema = 16; }   // auto-lower pond detail if slow
     mx += (tx - mx) * .06; my += (ty - my) * .06;
     if (!touch && !reduce) {
       cv.style.transform = 'translate3d(' + (-mx * 16).toFixed(2) + 'px,' + (-my * 11).toFixed(2) + 'px,0) scale(1.05)';
@@ -197,15 +211,26 @@
       cx += (px - cx) * .18; cy += (py - cy) * .18; $('#dot').style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
     }
     const r = hs.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, hs.offsetHeight - innerHeight), 0, 1);
-    hp += (p - hp) * .14; track.style.transform = 'translate3d(' + (-hp * hsMax).toFixed(1) + 'px,0,0)'; hbar.style.transform = 'scaleX(' + hp.toFixed(4) + ')';
+    hp += (p - hp) * .14; const hv = hp.toFixed(4);
+    if (hv !== lastHp) { lastHp = hv; track.style.transform = 'translate3d(' + (-hp * hsMax).toFixed(1) + 'px,0,0)'; hbar.style.transform = 'scaleX(' + hv + ')'; }
     const b = bps.getBoundingClientRect(), q = clamp((-b.top + innerHeight * .1) / Math.max(1, bps.offsetHeight - innerHeight * 1.2), 0, 1);
-    ep += (q - ep) * .1; stack.style.setProperty('--e', ep.toFixed(3));
-    stack.style.transform = 'rotateX(' + (58 - ep * 6) + 'deg) rotateZ(' + (-38 + mx * 14 + ep * 12) + 'deg)';
+    ep += (q - ep) * .1;
+    if (b.bottom > -50 && b.top < innerHeight + 50) {   // only touch the 3D stack while it is on screen
+      stack.style.setProperty('--e', ep.toFixed(3));
+      stack.style.transform = 'rotateX(' + (58 - ep * 6) + 'deg) rotateZ(' + (-38 + mx * 14 + ep * 12) + 'deg)';
+    }
     if (playVis) { const pr = play.getBoundingClientRect(); for (const f of FF) { f.a += f.s * 16;
       f.el.style.left = ((f.bx + Math.sin(f.a) * f.rx) * 100) + '%'; f.el.style.top = ((f.by + Math.cos(f.a * 1.3) * f.ry) * pr.height) + 'px'; } }
     requestAnimationFrame(frame);
   }
-  init(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(init, 200); });
-  addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
+  init(); let rz, lw = innerWidth, lh = innerHeight;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
+    if (innerWidth !== lw || Math.abs(innerHeight - lh) > 140) { lw = innerWidth; lh = innerHeight; init(); } else measure();   // URL bar show/hide: no rebuild
+  }, 200); });
+  window.SG = {   // bridge used by react-ui.js
+    go: id => { const t = $(id); if (!t) return; lenis ? lenis.scrollTo(t, { duration: 1.8 }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); },
+    toggleSound, setLite: v => { lite = v; QS = v ? 3 : 0; init(); }, get sound() { return soundOn; }
+  };
+  addEventListener('load', measure); if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(track); if (document.fonts) document.fonts.ready.then(measure);
   $('#yr').textContent = new Date().getFullYear(); requestAnimationFrame(frame);
 })();

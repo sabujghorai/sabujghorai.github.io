@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tailwind.css">
 </head>
 <body class="lock">
 <canvas id="pond"></canvas>
@@ -28,13 +29,7 @@
   </div>
 </div>
 
-<header class="nav">
-  <a href="#top" class="logo">Sabuj Ghorai</a>
-  <nav>
-    <a href="#about">About</a><a href="#journey">Journey</a><a href="#blueprint">Blueprint</a><a href="#play">Play</a><a href="#contact">Contact</a>
-    <button id="snd" class="snd" aria-label="Toggle sound">♪ on</button>
-  </nav>
-</header>
+<div id="ui-root"></div>
 
 <main id="top">
   <section class="sec hero">
@@ -132,5 +127,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="script.js"></script>
+<script type="module" src="react-ui.js"></script>
 </body>
 </html>
